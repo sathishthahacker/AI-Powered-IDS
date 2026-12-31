@@ -1,0 +1,50 @@
+[
+  {
+    "id": "SIG-001",
+    "name": "Possible SQL Injection",
+    "severity": "HIGH",
+    "field": "payload",
+    "pattern": "(?i)(\\bunion\\s+select\\b|\\bor\\s+1\\s*=\\s*1\\b|\\bdrop\\s+table\\b|--\\s*$|;\\s*select\\b)",
+    "description": "Detects common SQL injection keywords in request payload or URI."
+  },
+  {
+    "id": "SIG-002",
+    "name": "Possible Cross-Site Scripting (XSS)",
+    "severity": "HIGH",
+    "field": "payload",
+    "pattern": "(?i)(<\\s*script\\b|javascript\\s*:|onerror\\s*=|onload\\s*=)",
+    "description": "Detects common reflected/stored XSS script markers."
+  },
+  {
+    "id": "SIG-003",
+    "name": "Path Traversal Attempt",
+    "severity": "MEDIUM",
+    "field": "payload",
+    "pattern": "(?i)(\\.\\./|\\.\\.\\\\|%2e%2e%2f|%2e%2e%5c)",
+    "description": "Detects directory traversal sequences in URI or payload."
+  },
+  {
+    "id": "SIG-004",
+    "name": "Possible Command Injection",
+    "severity": "CRITICAL",
+    "field": "payload",
+    "pattern": "(?i)(;\\s*(cat|ls|whoami|id|uname|curl|wget|nc)\\b|\\|\\s*(sh|bash|cmd|powershell)\\b)",
+    "description": "Detects chained shell command patterns inside request input."
+  },
+  {
+    "id": "SIG-005",
+    "name": "Excessive Failed Logins (Brute Force)",
+    "severity": "HIGH",
+    "field": "failed_logins",
+    "min_value": 5,
+    "description": "Flags events reporting 5 or more failed authentication attempts."
+  },
+  {
+    "id": "SIG-006",
+    "name": "Multi-Port Reconnaissance",
+    "severity": "MEDIUM",
+    "field": "unique_dst_ports",
+    "min_value": 15,
+    "description": "Flags events touching 15 or more distinct destination ports."
+  }
+]
